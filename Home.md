@@ -5,9 +5,10 @@ Lagrange is a plugin for **Claude Code** (and, with a narrower surface, **OpenAI
 audits, cited web research, session summaries. Around that core it adds spoken narration, a Telegram bridge and a
 local web console.
 
-This wiki explains **how it works and why it is built the way it is**. The [README](https://github.com/KZvilla/lagrange-agent-runtime#readme)
-stays the reference for every command, tool and parameter — a test keeps it in sync with the code, so it is the
-source of truth when the two disagree.
+This wiki explains **how it works and why it is built the way it is**. The
+[Reference](https://github.com/KZvilla/lagrange-agent-runtime/blob/main/REFERENCE.md) stays the reference for every
+command, tool and parameter - a test keeps it in sync with the code, so it is the source of truth when the two
+disagree. The [README](https://github.com/KZvilla/lagrange-agent-runtime#readme) is the front page.
 
 ## Start here
 

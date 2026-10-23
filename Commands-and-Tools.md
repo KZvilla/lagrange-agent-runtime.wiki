@@ -4,8 +4,8 @@ Lagrange exposes two surfaces: **slash commands** (`/lagrange:*`, Claude Code on
 tools** that Claude (or Codex) calls on its own when you ask in plain language. Most commands are thin wrappers
 around one tool.
 
-This page groups them by what they are for. The exact parameters, defaults and timeouts live in the README's
-[MCP Tools Reference](https://github.com/KZvilla/lagrange-agent-runtime#-mcp-tools-reference); a test fails if
+This page groups them by what they are for. The exact parameters, defaults and timeouts live in the
+[Reference](https://github.com/KZvilla/lagrange-agent-runtime/blob/main/REFERENCE.md#mcp-tools-reference); a test fails if
 that table and the server drift apart, so trust it over any copy.
 
 ## Delegating work to agy

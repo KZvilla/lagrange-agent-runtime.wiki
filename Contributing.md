@@ -30,8 +30,17 @@ npm run gates:quick    # skips the bridge suite
 `gates` runs each gate as its own process and reads its own exit code. **Never verify a gate through a pipe**:
 `node test/x.test.js | tail -5` reports the exit code of `tail`, so a red suite looks green.
 
-The README is gated too: a test compares its tools table, parameter tables, commands, skills and table of
-contents against the code. If you add a tool, a parameter or a command, document it there or `npm test` fails.
+The README and `REFERENCE.md` are gated too: a test compares the reference's tools table, parameter tables,
+commands and skills against the code, and both indexes against GitHub's anchors. If you add a tool, a parameter or a
+command, document it in `REFERENCE.md` or `npm test` fails.
+
+## The wiki
+
+The wiki is versioned in `wiki/` in the repo: **edit it there, by pull request**. After the change is merged to
+`main`, publish it with `npm run wiki:publish` (run `npm run wiki:simular` first; in cmd/bash,
+`npm run wiki:publish -- --simular` works too). The GitHub wiki is an output: editing it in the browser is detected
+and aborts the next publish. Pages use GitHub wiki-style links; the repo view shows them literally, the published
+wiki renders them.
 
 ## How changes are made
 

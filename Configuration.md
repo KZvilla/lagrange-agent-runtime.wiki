@@ -45,8 +45,8 @@ with a warning:
 | `fallback_agy` | off | Who answers when agy cannot |
 | `orquestacion_modo` | `"pedir"` | What a session orchestrating the web console may do: `operar`, `pedir` (ask before launching), `yolo` |
 
-The README has the full list in the
-[`set_config` row](https://github.com/KZvilla/lagrange-agent-runtime#-mcp-tools-reference) and a complete
+The Reference has the full list in the
+[`set_config` row](https://github.com/KZvilla/lagrange-agent-runtime/blob/main/REFERENCE.md#mcp-tools-reference) and a complete
 [example file](https://github.com/KZvilla/lagrange-agent-runtime#persistent-defaults-claudeantigravityjson).
 
 ## Permissions
