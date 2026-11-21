@@ -123,7 +123,7 @@ with a warning:
 | `guardas_efecto` | `"ask"` | Whether a matching guard asks or denies; `"deny"` keeps the old hard stop, and an invalid value also falls back to `deny` |
 | `readonly_isolation` | `"auto"` | Where plans, reviews and audits run — see [[Isolation and Security Model]] |
 | `motores` | everything on agy | Engine per role — see [[Engines and Fallback]] |
-| `fallback_agy` | off | Who answers when agy cannot |
+| `fallback_agy` | off | Who answers when a role's engine cannot (any engine since 2.15.0; `"antigravity"` is also a destination) |
 | `orquestacion_modo` | `"pedir"` | What a session orchestrating the web console may do: `operar`, `pedir` (ask before launching), `yolo` |
 | `agy_modo` | `"auto"` | `"manual"`: Lagrange never launches agy (no `agy_*` model calls, batches on agy, the bot, isolation probes or `/usage` refresh); tools with `fallback_agy` use it, and `audit` / `review` / `plan` write a request for you to run in your agy (`npm run agy:plugin` installs its `/lagrange-audit`, `/lagrange-review` and `/lagrange-plan` skills; add `-- --statusline` or `-- --statusline-stack` for a status bar with context, quota and pending requests, or `-- --statusline-off` to remove it) and collect the report with `request_id: "<id>"`, or take `engine: "opencode-go"` / `"deepseek"`. You run agy yourself, in your own terminal. Meant for an account that already got a Google warning for automated use. `LAGRANGE_AGY_MODO=manual` also forces it |
 
@@ -196,5 +196,15 @@ browser-integration protocol. The browser extension is not needed. Use a separat
   running as you that reads the association (`keepassxc.json` in the data directory) can still ask KeePassXC on
   Lagrange's behalf. What limits that is KeePassXC: auto-lock on inactivity, *Remember* left off for the keys with
   a balance, and revoking the association (*Database → Database settings → Browser Integration*).
+- **The daemon as the only reader (2.4.0 and later):** while the daemon is running, the MCP server, `notify.js` and
+  the engines ask it for the engine keys and bot tokens, over loopback with their own credential
+  (`secretos.json`, rotated on every start). The daemon keeps each key in memory for 16 hours
+  (`LAGRANGE_SECRETOS_CACHE`, from `5m` to `24h`, or `daemon` for the life of the process) and asks KeePassXC once
+  per entry, so a locked database stops nothing until the cache expires. Never written to disk. With the daemon down,
+  each process reads KeePassXC directly, as before. The terminal's daemon dialog (*Salud*) shows which entries are
+  cached and for how long, never the value, with *Olvidar todo*. `LAGRANGE_SECRETOS_INTERMEDIARIO=0` in the `.env`
+  turns it off.
+  - **The trade-off:** while a key is cached, any process running as you that reads `secretos.json` gets it without
+    a KeePassXC dialog, even with the database locked. Today that same process can already read the association.
 - **Not covered:** a daemon in WSL with KeePassXC on Windows (the named pipe is not reachable from WSL). The Linux
   and macOS socket paths come from KeePassXC's sources and are untested; `LAGRANGE_KEEPASSXC_SOCKET` overrides them.
